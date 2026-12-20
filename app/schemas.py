@@ -34,10 +34,10 @@ PRIORITY_RANK: dict[Priority, int] = {
 
 
 class TicketCreate(BaseModel):
-    title: str = Field(min_length=1)
-    description: str | None = None
+    title: str = Field(min_length=1, max_length=200)
+    description: str | None = Field(default=None, max_length=5000)
     priority: Priority = Priority.normal
-    assignee: str | None = None
+    assignee: str | None = Field(default=None, max_length=100)
 
     @field_validator("title")
     @classmethod
@@ -48,9 +48,9 @@ class TicketCreate(BaseModel):
 
 
 class TicketUpdate(BaseModel):
-    description: str | None = None
+    description: str | None = Field(default=None, max_length=5000)
     priority: Priority | None = None
-    assignee: str | None = None
+    assignee: str | None = Field(default=None, max_length=100)
     status: TicketStatus | None = None
 
 
